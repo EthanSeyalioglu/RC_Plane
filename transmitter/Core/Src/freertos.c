@@ -19,17 +19,17 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "FreeRTOS.h"
-#include "adc.h"
-#include "joysticks.h"
 #include "task.h"
 #include "main.h"
 #include "cmsis_os.h"
-#include <stdint.h>
-#include <stdio.h>
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "adc.h"
+#include "joysticks.h"
+#include "spi.h"
+#include <stdint.h>
+#include <stdio.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -131,13 +131,16 @@ void StartDefaultTask(void const * argument)
     .pitch = 512
   };
 
+  uint8_t test_cmd[5] = {0x0A, 0xFF, 0x00, 0x11, 0xBC};
+
   joysticks_adc_dma_start();
   /* Infinite loop */
   for(;;)
   {
     joysticks_get(&plane_ctrls_pckt);
-    printf("Hello World\n");
-    osDelay(10);
+    // printf("Hello World\n");
+    transceiver_send_cmd(test_cmd, 5);
+    // osDelay(10);
   }
   /* USER CODE END StartDefaultTask */
 }

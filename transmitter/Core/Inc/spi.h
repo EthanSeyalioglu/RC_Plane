@@ -42,6 +42,8 @@ void MX_SPI1_Init(void);
 
 /* USER CODE BEGIN Prototypes */
 
+void transceiver_send_cmd(uint8_t* cmd_buf, uint8_t len);
+
 /* USER CODE END Prototypes */
 
 #ifdef __cplusplus
