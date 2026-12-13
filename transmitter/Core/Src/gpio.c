@@ -22,7 +22,9 @@
 #include "gpio.h"
 
 /* USER CODE BEGIN 0 */
-
+#include "main.h"
+#include "stm32f4xx_hal.h"
+#include "stm32f4xx_hal_gpio.h"
 /* USER CODE END 0 */
 
 /*----------------------------------------------------------------------------*/
@@ -49,17 +51,39 @@ void MX_GPIO_Init(void)
   __HAL_RCC_GPIOA_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(Transceiver_NSS_GPIO_Port, Transceiver_NSS_Pin, GPIO_PIN_SET);
 
-  /*Configure GPIO pin : PA4 */
-  GPIO_InitStruct.Pin = GPIO_PIN_4;
+  /*Configure GPIO pin : Transceiver_BUSY_Pin */
+  GPIO_InitStruct.Pin = Transceiver_BUSY_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(Transceiver_BUSY_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : Transceiver_NSS_Pin */
+  GPIO_InitStruct.Pin = Transceiver_NSS_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+  HAL_GPIO_Init(Transceiver_NSS_GPIO_Port, &GPIO_InitStruct);
 
 }
 
 /* USER CODE BEGIN 2 */
+transceiver_error_t transceiver_startup(void)
+{
+  HAL_GPIO_WritePin(GPIOA, Transceiver_NSS_Pin, GPIO_PIN_RESET);
+  HAL_Delay(1);
+  HAL_GPIO_WritePin(GPIOA, Transceiver_NSS_Pin, GPIO_PIN_SET);
 
+  uint32_t start = HAL_GetTick();
+  while (HAL_GPIO_ReadPin(GPIOA, Transceiver_BUSY_Pin) == GPIO_PIN_SET)
+  {
+    if (HAL_GetTick() - start > 100)
+    {
+      return TRANSCEIVER_STARTUP_FAIL;
+    }
+  }
+
+  return TRANSCEIVER_OK;
+}
 /* USER CODE END 2 */

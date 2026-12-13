@@ -27,7 +27,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "transceiver_status.h"
+#include <stdio.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -96,6 +97,13 @@ int main(void)
   MX_SPI1_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
+
+  transceiver_error_t t_status = transceiver_startup();
+  if (!(t_status == TRANSCEIVER_OK))
+  {
+    printf("Transceiver Startup FAIL!");
+    // Write failure handling code
+  }
 
   /* USER CODE END 2 */
 

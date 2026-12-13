@@ -57,6 +57,10 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define Transceiver_BUSY_Pin GPIO_PIN_3
+#define Transceiver_BUSY_GPIO_Port GPIOA
+#define Transceiver_NSS_Pin GPIO_PIN_4
+#define Transceiver_NSS_GPIO_Port GPIOA
 
 /* USER CODE BEGIN Private defines */
 

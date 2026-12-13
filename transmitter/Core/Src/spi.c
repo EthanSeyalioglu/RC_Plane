@@ -19,7 +19,6 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "spi.h"
-#include "stm32f4xx_hal_gpio.h"
 
 /* USER CODE BEGIN 0 */
 
@@ -119,9 +118,9 @@ void HAL_SPI_MspDeInit(SPI_HandleTypeDef* spiHandle)
 
 void transceiver_send_cmd(uint8_t* cmd_buf, uint8_t len)
 {
-  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, Transceiver_NSS_Pin, GPIO_PIN_RESET);
   HAL_SPI_Transmit(&hspi1, cmd_buf, (uint16_t) len, HAL_MAX_DELAY);
-  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOA, Transceiver_NSS_Pin, GPIO_PIN_SET);
 }
 
 /* USER CODE END 1 */
