@@ -29,6 +29,7 @@
 #include "joysticks.h"
 #include "spi.h"
 #include "transceiver.h"
+#include "usart.h"
 #include <stdint.h>
 #include <stdio.h>
 /* USER CODE END Includes */
@@ -148,6 +149,23 @@ void StartDefaultTask(void const * argument)
       .params = {0x01, 0x00, 0xB1}
     };
     xcvr_send_cmd(&cmd);
+
+    transceiver_cmd_t cmd2 = {
+      .opcode = XCVR_WRITE_REGISTER,
+      .param_count = 2,
+      .params = {0x00, 0xB1}
+    };
+
+    uint8_t resp_len = 8;
+    uint8_t resp_buf[resp_len];
+
+    xcvr_send_cmd_with_response(&cmd2, resp_buf, resp_len);
+    for (int i = 0; i < sizeof(resp_buf); i++)
+    {
+      // HAL_UART_Transmit(&huart1,resp_buf, 5, HAL_MAX_DELAY);
+    }
+
+    
     // osDelay(10);
   }
   /* USER CODE END StartDefaultTask */

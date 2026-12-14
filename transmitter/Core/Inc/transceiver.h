@@ -44,6 +44,8 @@
 #define XCVR_SET_RANGING_ROLE               0xA3
 #define XCVR_SET_ADVANCED_RANGING           0x9A
 
+#define XCVR_NOP                            0x00
+
 
 // SX1280 Command Parameter Counts (SPI)
 #define XCVR_GET_STATUS_PARAMS                  0
@@ -91,6 +93,7 @@ typedef struct {
 
 
 void xcvr_send_cmd(transceiver_cmd_t* cmd);
+void xcvr_send_cmd_with_response(transceiver_cmd_t* cmd, uint8_t* resp_buf, uint8_t resp_len);
 
 
 #endif
