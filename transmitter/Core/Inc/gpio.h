@@ -40,7 +40,7 @@ void MX_GPIO_Init(void);
 
 /* USER CODE BEGIN Prototypes */
 
-transceiver_error_t transceiver_startup(void);
+transceiver_status_t transceiver_startup(void);
 
 /* USER CODE END Prototypes */
 

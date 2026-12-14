@@ -98,7 +98,7 @@ int main(void)
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
 
-  transceiver_error_t t_status = transceiver_startup();
+  transceiver_status_t t_status = transceiver_startup();
   if (!(t_status == TRANSCEIVER_OK))
   {
     printf("Transceiver Startup FAIL!");

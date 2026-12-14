@@ -69,7 +69,7 @@ void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 2 */
-transceiver_error_t transceiver_startup(void)
+transceiver_status_t transceiver_startup(void)
 {
   HAL_GPIO_WritePin(GPIOA, Transceiver_NSS_Pin, GPIO_PIN_RESET);
   HAL_Delay(1);

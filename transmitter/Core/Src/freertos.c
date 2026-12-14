@@ -28,6 +28,7 @@
 #include "adc.h"
 #include "joysticks.h"
 #include "spi.h"
+#include "transceiver.h"
 #include <stdint.h>
 #include <stdio.h>
 /* USER CODE END Includes */
@@ -131,7 +132,7 @@ void StartDefaultTask(void const * argument)
     .pitch = 512
   };
 
-  uint8_t test_cmd[5] = {0x0A, 0xFF, 0x00, 0x11, 0xBC};
+  // uint8_t test_cmd[5] = {0x0A, 0xFF, 0x00, 0x11, 0xBC};
 
   joysticks_adc_dma_start();
   /* Infinite loop */
@@ -139,7 +140,14 @@ void StartDefaultTask(void const * argument)
   {
     joysticks_get(&plane_ctrls_pckt);
     // printf("Hello World\n");
-    transceiver_send_cmd(test_cmd, 5);
+    // xcvr_test_cmd(test_cmd, 5);
+
+    transceiver_cmd_t cmd = {
+      .opcode = XCVR_SET_TX,
+      .param_count = XCVR_SET_TX_PARAMS_COUNT,
+      .params = {0x01, 0x00, 0xB1}
+    };
+    xcvr_send_cmd(&cmd);
     // osDelay(10);
   }
   /* USER CODE END StartDefaultTask */

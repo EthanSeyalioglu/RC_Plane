@@ -116,7 +116,7 @@ void HAL_SPI_MspDeInit(SPI_HandleTypeDef* spiHandle)
 
 /* USER CODE BEGIN 1 */
 
-void transceiver_send_cmd(uint8_t* cmd_buf, uint8_t len)
+void xcvr_test_cmd(uint8_t* cmd_buf, uint8_t len)
 {
   HAL_GPIO_WritePin(GPIOA, Transceiver_NSS_Pin, GPIO_PIN_RESET);
   HAL_SPI_Transmit(&hspi1, cmd_buf, (uint16_t) len, HAL_MAX_DELAY);
